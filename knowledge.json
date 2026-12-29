@@ -1,0 +1,92 @@
+[
+  {
+    "id": "G",
+    "title": "牙龈出血",
+    "category": "常见问题",
+    "terms": "牙龈出血 牙龈流血 牙龈肿痛 刷牙出血 牙龈红肿 牙龈老出血",
+    "answer": "刷牙反复出血可能与牙龈疾病有关。建议预约口腔科检查牙齿和牙龈。如果牙龈严重肿痛或牙齿松动，请尽快联系口腔急诊。",
+    "source": "NHS · Gum disease",
+    "url": "https://www.nhs.uk/conditions/gum-disease/"
+  },
+  {
+    "id": "T",
+    "title": "牙痛就诊",
+    "category": "常见问题",
+    "terms": "牙痛 牙疼 牙齿疼 牙齿痛",
+    "answer": "请联系牙医检查原因。牙痛持续超过两天，或伴发热、面颊肿胀时，应及时就诊。",
+    "source": "NHS · Toothache",
+    "url": "https://www.nhs.uk/symptoms/toothache/"
+  },
+  {
+    "id": "S",
+    "title": "洁牙前评估",
+    "category": "洁牙正畸",
+    "terms": "洗牙 洁牙 牙周洁治 洗齿",
+    "answer": "可以先预约口腔科检查牙龈状况，告诉医生是否有刷牙出血等情况。医生会根据检查结果判断是否需要专业清洁。",
+    "source": "NHS · Gum disease",
+    "url": "https://www.nhs.uk/conditions/gum-disease/"
+  },
+  {
+    "id": "W",
+    "title": "多久洗一次牙",
+    "category": "洁牙正畸",
+    "terms": "多久洗一次牙 洗牙频率 洁牙频率 多久洗牙 多久洁牙 几个月洗一次牙 一年洗几次牙",
+    "answer": "一般可参考每半年至一年进行一次龈上洁治。实际间隔取决于牙周状况、清洁习惯和牙石形成速度，请让牙医结合检查结果确定。",
+    "source": "北京市卫生健康委 · 你的牙齿今天“洗澡”了么？",
+    "url": "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202307/t20230718_3164787.html"
+  },
+  {
+    "id": "O",
+    "title": "成人正畸咨询",
+    "category": "洁牙正畸",
+    "terms": "正畸 牙套 矫正 牙齿不齐 牙齿拥挤 咬合异常",
+    "answer": "成年人也可以咨询正畸。面诊时可以说明牙齿排列、咬合以及咀嚼或清洁时的困难。是否适合戴牙套需要由医生检查后判断。",
+    "source": "NHS · Braces",
+    "url": "https://www.nhs.uk/tests-and-treatments/braces/"
+  },
+  {
+    "id": "B",
+    "title": "日常刷牙",
+    "category": "日常护理",
+    "terms": "刷牙 牙膏 口腔护理 清洁牙齿",
+    "answer": "每天用含氟牙膏刷牙两次，每次约两分钟。睡前刷一次，另一次安排在白天。注意清洁牙齿的各个表面。",
+    "source": "NHS · How to keep your teeth clean",
+    "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/"
+  },
+  {
+    "id": "F",
+    "title": "牙缝清洁",
+    "category": "日常护理",
+    "terms": "牙线 牙间刷 牙缝清洁 清洁牙缝",
+    "answer": "日常可每天使用牙线或牙间刷清洁牙缝，帮助去除食物残渣和牙菌斑。",
+    "source": "NHS · Toothache",
+    "url": "https://www.nhs.uk/symptoms/toothache/"
+  },
+  {
+    "id": "U",
+    "title": "尽快就诊",
+    "category": "就诊提示",
+    "terms": "急性牙痛 剧烈牙痛 牙痛剧烈 脸肿 口腔外伤",
+    "answer": "请尽快联系口腔急诊，说明疼痛、外伤、肿胀及发热情况。如出现严重面部损伤、口腔大量出血不止或呼吸困难，请立即去急诊或拨打当地急救电话。",
+    "source": "NHS · How to find an NHS dentist in an emergency",
+    "url": "https://www.nhs.uk/nhs-services/dentists/how-to-find-an-nhs-dentist-in-an-emergency/"
+  },
+  {
+    "id": "E",
+    "title": "紧急就医",
+    "category": "就诊提示",
+    "terms": "呼吸困难 吞咽困难 出血不止",
+    "answer": "请立即前往急诊或拨打当地急救电话，不要等待在线回复或使用模拟预约。",
+    "source": "NHS · How to find an NHS dentist in an emergency",
+    "url": "https://www.nhs.uk/nhs-services/dentists/how-to-find-an-nhs-dentist-in-an-emergency/"
+  },
+  {
+    "id": "A",
+    "title": "面部肿胀伴发热",
+    "category": "就诊提示",
+    "terms": "面部肿胀 发热",
+    "answer": "面部肿胀伴发热需要尽快接受口腔急诊评估。如果出现吞咽、呼吸困难或眼周肿痛，请立即前往急诊或拨打当地急救电话。",
+    "source": "NHS · Dental abscess",
+    "url": "https://www.nhs.uk/conditions/dental-abscess/"
+  }
+]
