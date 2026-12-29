@@ -85,10 +85,12 @@ def ask(question, previous=""):
     if "预约" in q or "挂号" in q:
         return dict(result, mode="预约指引", tools=["模拟预约"],
                     answer="请在「洁牙与正畸」中选择服务项目、日期和时段，再确认模拟预约。这里不会产生真实挂号。")
-    if previous and re.fullmatch(r"(那|这个|它)?(多久一次|多久做一次|要多久做一次|多久洗一次|多久洗一次呢)[呀呢吗？?]*", q):
-        if previous in ("W", "S"):
+    if previous in ("W", "S"):
+        if re.fullmatch(r"(那|这个|它)?(多久一次|多久做一次|要多久做一次|多久洗一次)[呀呢吗？?]*", q):
             q = "多久洗一次牙"
-            result["query"] = q
+        elif re.fullmatch(r"(那|去之前|第一次)?(怎么准备|要准备什么|需要准备什么|要做什么)[呀呢吗？?]*", q):
+            q = "洗牙前评估"
+        result["query"] = q
     hits = retrieve(q)
     result.update(hits=hits, tools=["本地 TF-IDF 检索"])
     if not hits:

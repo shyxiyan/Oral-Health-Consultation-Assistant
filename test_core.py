@@ -27,7 +27,10 @@ class Retrieval(unittest.TestCase):
 
     def test_followup(self):
         key = ask("如何准备洁牙")["refs"][0]
-        self.assertEqual(ask("那多久一次呢？", key)["refs"], ["W"])
+        second = ask("那多久一次呢？", key)
+        self.assertEqual(second["refs"], ["W"])
+        third = ask("去之前要准备什么？", second["refs"][0])
+        self.assertEqual(third["refs"], ["S"])
         self.assertFalse(ask("那多久一次呢？")["refs"])
 
     def test_sources(self):
