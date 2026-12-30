@@ -47,6 +47,6 @@ class Frontend(unittest.TestCase):
     def test_library(self):
         self.press("护理知识库")
         self.ui.text_input[0].set_value("牙线").run()
-        self.assertEqual(len(self.ui.subheader), 1)
-        self.press("在对话中查看")
+        self.assertIn("牙缝清洁", [item.value for item in self.ui.subheader])
+        self.ui.button(key="F").click().run()
         self.assertEqual(self.ui.session_state["history"][0][-1][1]["refs"], ["F"])

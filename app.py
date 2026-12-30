@@ -1,10 +1,12 @@
-"""齿护 AI · local classroom demo. No conversation data leaves this session."""
+"""齿护 AI · local retrieval with opt-in generation."""
 from datetime import date, timedelta
 from pathlib import Path
 from base64 import b64encode
 
 import streamlit as st
 from core import DOCS, BY_ID, LIMIT, TOP_K, NOTICE, ask
+from retrieval import ARTICLES, MIN_SIM
+from model_service import api_key
 
 st.set_page_config(page_title="齿护 AI · 口腔健康咨询", page_icon="🦷", layout="wide")
 st.html(Path(__file__).with_name("style.html").read_text("utf-8"))
@@ -43,19 +45,28 @@ def render(result):
         st.warning(result["answer"])
     else:
         st.write(result["answer"])
+    if result.get("generation"):
+        if "DeepSeek 生成与引用检查" in result["tools"]:
+            st.caption("DeepSeek 生成 · 引用编号已核对")
+        else:
+            st.caption(result["generation"] + "，已显示本地资料。")
     for key in result["refs"]:
         source(key)
     with st.expander("查看检索与处理过程"):
         st.write("处理方式 · " + result["mode"])
         st.caption(" → ".join(result["tools"]) or "范围检查")
-        if "本地 TF-IDF 检索" in result["tools"]:
+        if "similarity" in result:
             st.text("检索词 · " + result["query"])
-            st.caption(f"字符二元组 TF-IDF · Top {TOP_K} · 余弦阈值 {LIMIT} · 需同时匹配主题词")
+            st.caption(f"前 {TOP_K} 条候选 · 字词阈值 {LIMIT} · 主题和常见问法参与排序")
+            if result["similarity"]:
+                st.caption(f"语义候选阈值 {MIN_SIM} · 排序分包括字词、语义和规则加分")
             if not result["hits"]:
                 st.write("无达标片段")
             for key, score in result["hits"]:
                 doc = BY_ID[key]
-                st.markdown(f"**{key} · {doc['title']}**　{score:.3f}")
+                st.markdown(f"**{key} · {doc['title']}**　排序分 {score:.3f}")
+                if key in result["similarity"]:
+                    st.caption(f"语义余弦相似度 {result['similarity'][key]:.3f}")
                 st.caption(doc["answer"])
     st.caption(NOTICE)
 
@@ -77,7 +88,10 @@ with st.sidebar:
     if not any(state.history):
         st.caption("提问后可在这里回看")
     st.divider()
-    st.caption("●  本地知识库　·　课堂演示")
+    configured = bool(api_key())
+    online = st.toggle("DeepSeek 联网回答", value=False, disabled=not configured)
+    st.caption("仅向 DeepSeek 发送本次问题和引用摘要。请使用虚构问题。" if online
+               else "本地检索 · 离线摘录" if configured else "本地检索 · 尚未配置 DeepSeek")
 
 
 def chat():
@@ -85,7 +99,9 @@ def chat():
     q = state.pop("pending", "")
     if q:
         ids = messages[-1][1]["refs"] if messages else []
-        messages.append((q, ask(q, ids[0] if ids else "")))
+        with st.spinner("正在查找资料…"):
+            reply = ask(q, ids[0] if ids else "", online=online)
+        messages.append((q, reply))
     if not messages:
         icon = b64encode(Path(__file__).with_name("tooth.svg").read_bytes()).decode()
         st.html(f"""<div class="hero">
@@ -165,15 +181,28 @@ def services():
 
 def library():
     st.title("护理知识库")
-    category = st.radio("按主题浏览", ["全部", "日常护理", "常见问题", "洁牙正畸", "就诊提示"], horizontal=True)
+    category = st.radio("按主题浏览", ["全部", "日常护理", "常见问题", "洁牙正畸", "就诊提示", "健康政策"], horizontal=True)
     keyword = st.text_input("搜索资料", placeholder="输入关键词，如牙线、正畸")
-    docs = [d for d in DOCS if category in ("全部", d["category"])
-            and keyword.strip() in "".join(d.values())]
-    st.caption(f"共 {len(docs)} 条摘要 · 点击来源可核对原文")
+    def matches(doc):
+        fields = [doc["title"], doc["terms"], doc.get("answer", ""), doc.get("summary", "")]
+        for item in doc.get("faq", []):
+            fields.extend([item["question"], item["answer"]])
+        return category in ("全部", doc["category"]) and any(keyword.strip() in text for text in fields)
+
+    docs = [d for d in DOCS + ARTICLES if matches(d)]
+    st.caption(f"匹配 {len(docs)} 条 · 全库 {len(ARTICLES)} 篇资料、{sum(len(a['faq']) for a in ARTICLES)} 条问答")
+    if len(docs) > 6:
+        page = st.selectbox("页码", range(1, (len(docs)+5)//6+1))
+        docs = docs[(page-1)*6:page*6]
     for doc in docs:
         with st.container(border=True):
             st.subheader(doc["title"])
-            st.write(doc["answer"])
+            st.write(doc.get("summary", doc.get("answer")))
+            if "faq" in doc:
+                with st.expander(f"常见问答 · {len(doc['faq'])} 条"):
+                    for pair in doc["faq"]:
+                        st.markdown("**" + pair["question"] + "**")
+                        st.write(pair["answer"])
             source(doc["id"])
             if doc["category"] != "就诊提示":
                 st.button("在对话中查看", key=doc["id"], on_click=queue, args=(doc["title"],))

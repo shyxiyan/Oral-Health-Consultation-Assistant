@@ -1,6 +1,7 @@
 import unittest
 
 from core import BY_ID, DOCS, LIMIT, ask
+from retrieval import EXTRA
 
 
 class Retrieval(unittest.TestCase):
@@ -34,7 +35,7 @@ class Retrieval(unittest.TestCase):
         self.assertFalse(ask("那多久一次呢？")["refs"])
 
     def test_sources(self):
-        self.assertEqual(len(BY_ID), len(DOCS))
+        self.assertEqual(len(BY_ID), len(DOCS) + len(EXTRA))
         for doc in DOCS:
             self.assertTrue(doc["url"].startswith("https://"))
             if doc["category"] != "就诊提示":
